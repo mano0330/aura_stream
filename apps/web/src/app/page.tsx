@@ -511,6 +511,7 @@ export default function DashboardPage() {
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!searchQuery.trim()) return;
+    setShowSuggestions(false);
     setSearching(true);
     try {
       const data = await fetchApi(`/music/search?q=${encodeURIComponent(searchQuery)}`);
@@ -744,8 +745,8 @@ export default function DashboardPage() {
       <main className="flex-1 flex flex-col min-w-0 relative h-screen overflow-y-auto pb-36 md:pb-28">
 
         {/* Header */}
-        <header className="sticky top-0 bg-background/85 backdrop-blur-md border-b border-white/5 z-10 px-6 py-4 flex items-center justify-between gap-4">
-          <form ref={searchContainerRef} onSubmit={handleSearch} className="w-full max-w-md relative flex flex-col items-center">
+        <header className="sticky top-0 bg-background/85 backdrop-blur-md border-b border-white/5 z-40 px-6 py-4 flex items-center justify-between gap-4">
+          <form ref={searchContainerRef} onSubmit={handleSearch} className="w-full max-w-md relative z-50 flex flex-col items-center">
             <div className="w-full relative flex items-center">
               <Search className="absolute left-3 w-4 h-4 text-zinc-400" />
               <input
@@ -764,7 +765,7 @@ export default function DashboardPage() {
             </div>
 
             {showSuggestions && suggestions.length > 0 && (
-              <div className="absolute top-12 left-0 right-0 glass rounded-2xl border border-white/10 shadow-2xl py-2 z-50 overflow-hidden max-h-60 overflow-y-auto">
+              <div className="absolute top-full mt-2 left-0 right-0 bg-[#16121f] rounded-2xl border border-purple-500/30 shadow-2xl py-2 z-50 max-h-60 overflow-y-auto">
                 {suggestions.map((suggestion, idx) => (
                   <button
                     key={idx}
